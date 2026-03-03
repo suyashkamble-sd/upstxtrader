@@ -1,0 +1,19 @@
+[Unit]
+Description=Upstox Trading System Dashboard
+After=network.target
+PartOf=upstxtrader-trading.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/upstxtrader
+Environment="PATH=/opt/upstxtrader/venv/bin"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/upstxtrader/venv/bin/python -m uvicorn web.app:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

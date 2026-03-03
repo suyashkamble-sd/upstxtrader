@@ -1,0 +1,19 @@
+[Unit]
+Description=Upstox Trading System Main Process
+After=network.target
+Wants=upstxtrader-dashboard.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/upstxtrader
+Environment="PATH=/opt/upstxtrader/venv/bin"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/upstxtrader/venv/bin/python /opt/upstxtrader/main.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

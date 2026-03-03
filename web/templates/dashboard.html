@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upstox Trading System Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📈 Upstox Trading System</h1>
+            <div class="header-status">
+                <span id="status" class="status-badge">Connecting...</span>
+                <span id="time" class="time-display">--:--:--</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Market Data Section -->
+            <section class="card market-section">
+                <h2>📊 Market Data</h2>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <label>Spot Price</label>
+                        <span id="spotPrice" class="value">--</span>
+                    </div>
+                    <div class="data-item">
+                        <label>India VIX</label>
+                        <span id="vixPrice" class="value">--</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Update Status</label>
+                        <span id="updateStatus" class="value">Not connected</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Indicators Section -->
+            <section class="card indicators-section">
+                <h2>📉 Technical Indicators</h2>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <label>EMA(5)</label>
+                        <span id="ema5" class="value">--</span>
+                    </div>
+                    <div class="data-item">
+                        <label>EMA(20)</label>
+                        <span id="ema20" class="value">--</span>
+                    </div>
+                    <div class="data-item">
+                        <label>VWAP</label>
+                        <span id="vwap" class="value">--</span>
+                    </div>
+                    <div class="data-item">
+                        <label>ATR(14)</label>
+                        <span id="atr" class="value">--</span>
+                    </div>
+                    <div class="data-item">
+                        <label>ATR_Mean</label>
+                        <span id="atrMean" class="value">--</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Strategy Status Section -->
+            <section class="card strategy-section">
+                <h2>🎯 Strategy Status</h2>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <label>ORB Formed</label>
+                        <span id="orbFormed" class="value">--</span>
+                    </div>
+                    <div class="data-item">
+                        <label>ORB High</label>
+                        <span id="orbHigh" class="value">--</span>
+                    </div>
+                    <div class="data-item">
+                        <label>ORB Low</label>
+                        <span id="orbLow" class="value">--</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Current Time</label>
+                        <span id="currentTime" class="value">--</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Trading Status</label>
+                        <span id="tradingStatus" class="value">--</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Position Section -->
+            <section class="card position-section">
+                <h2>💼 Open Position</h2>
+                <div id="positionContainer" class="position-display">
+                    <p class="no-position">No open positions</p>
+                </div>
+            </section>
+
+            <!-- Risk Status Section -->
+            <section class="card risk-section">
+                <h2>⚠️ Risk Management</h2>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <label>Daily Loss Used</label>
+                        <span id="dailyLoss" class="value">₹0 / ₹5,000</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Kill Switch</label>
+                        <span id="killSwitch" class="value">OFF</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Trades Today</label>
+                        <span id="tradesCount" class="value">0 / 2</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Consecutive Losses</label>
+                        <span id="consLosses" class="value">0 / 3</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Capital</label>
+                        <span id="capital" class="value">₹50,000</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance Section -->
+            <section class="card performance-section">
+                <h2>📈 Performance Metrics</h2>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <label>Total Trades</label>
+                        <span id="totalTrades" class="value">0</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Win Rate</label>
+                        <span id="winRate" class="value">--%</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Net P&L</label>
+                        <span id="netPnl" class="value">₹0</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Max Drawdown</label>
+                        <span id="maxDrawdown" class="value">₹0</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Profit Factor</label>
+                        <span id="profitFactor" class="value">0.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="card charts-section">
+                <h2>📊 Charts</h2>
+                <div class="charts-container">
+                    <div class="chart-wrapper">
+                        <canvas id="equityChart"></canvas>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="pnlChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trade Log Section -->
+            <section class="card trades-section">
+                <h2>📋 Trade Log</h2>
+                <table id="tradeTable" class="trade-table">
+                    <thead>
+                        <tr>
+                            <th>Entry Time</th>
+                            <th>Entry Price</th>
+                            <th>Exit Price</th>
+                            <th>Side</th>
+                            <th>Quantity</th>
+                            <th>P&L</th>
+                            <th>%Return</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="7" class="center">No trades yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Upstox Trading System v1.0 | Last Update: <span id="lastUpdate">--:--:--</span></p>
+        </footer>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
